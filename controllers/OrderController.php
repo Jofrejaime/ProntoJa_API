@@ -160,7 +160,7 @@ final class OrderController
             $estimatedAt = date('Y-m-d H:i:s', time() + ($estimatedMinutes * 60));
 
             $orderStatement = $pdo->prepare(
-                'INSERT INTO orders (order_number, client_id, restaurant_id, address_id, subtotal, delivery_fee, discount, total, status, payment_method, payment_status, notes) VALUES (:order_number, :client_id, :restaurant_id, :address_id, :subtotal, :delivery_fee, :discount, :total, :status, :payment_method, :payment_status, :notes)'
+                'INSERT INTO orders (order_number, client_id, restaurant_id, address_id, subtotal, delivery_fee, discount, total, status, payment_method, payment_status, notes, estimated_delivery_time) VALUES (:order_number, :client_id, :restaurant_id, :address_id, :subtotal, :delivery_fee, :discount, :total, :status, :payment_method, :payment_status, :notes, :estimated_delivery_time)'
             );
 
             $orderStatement->execute([

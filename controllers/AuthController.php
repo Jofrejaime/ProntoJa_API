@@ -54,8 +54,11 @@ final class AuthController
         }
 
         $pdo = Database::pdo();
-        $statement = $pdo->prepare('SELECT * FROM users WHERE email = :identifier OR phone = :identifier LIMIT 1');
-        $statement->execute(['identifier' => $identifier]);
+        $statement = $pdo->prepare('SELECT * FROM users WHERE email = :email OR phone = :phone LIMIT 1');
+        $statement->execute([
+            'email' => $identifier,
+            'phone' => $identifier,
+        ]);
         $user = $statement->fetch();
 
         if (!$user || !password_verify((string) $password, (string) $user['password'])) {
